@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Done-for-you LinkedIn posts for estate agents and property brokers in the UK and Ireland.">
+  <meta name="description" content="LinkedIn posts written for estate agents and property brokers in the UK and Ireland. Twelve posts a month, in your voice, approved by you.">
   <title>AgentPost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <script>
     // Change the brand name on the next line only.
     const BRAND_NAME = "AgentPost";
@@ -13,201 +16,385 @@
   </script>
   <style>
     :root {
-      --bg: #f4f1eb;
-      --paper: #fffcf7;
-      --ink: #1c1a17;
-      --muted: #5e594f;
-      --line: #ddd6ca;
-      --accent: #1b3d34;
-      --accent-hover: #142e27;
-      --badge: #eef3f1;
-      --shadow: 0 1px 2px rgba(28, 26, 23, 0.04), 0 8px 24px rgba(28, 26, 23, 0.05);
+      --paper: #f3efe6;
+      --ink: #1c1915;
+      --muted: #5a554c;
+      --rule: #d4ccbe;
+      --accent: #6b3224;
+      --accent-hover: #4f241a;
+      --field: #fffcf7;
+      --post: #fff;
+      --band: #6b3224;
+      --band-text: #f3efe6;
+      --tint: #e8e0d2;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .sample, .btn, .nav-link, a { transition: none; }
+    }
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      font-size: 1.0625rem;
-      line-height: 1.65;
+      font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      font-weight: 400;
     }
-    a { color: var(--accent); }
+    a { color: var(--accent); text-underline-offset: 0.15em; }
     a:hover { color: var(--accent-hover); }
     .wrap {
-      width: min(720px, calc(100% - 2rem));
+      width: min(68rem, calc(100% - 3rem));
       margin: 0 auto;
     }
+    .narrow { max-width: 38rem; }
     header {
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+    header .wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
     }
     .brand {
-      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-      font-size: 1.35rem;
-      font-weight: 700;
+      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-optical-sizing: auto;
+      font-size: 1.3rem;
+      font-weight: 600;
+      font-style: italic;
       letter-spacing: -0.02em;
       color: var(--ink);
       text-decoration: none;
     }
-    .hero { padding: 4rem 0 3.25rem; }
-    h1, h2, h3 {
-      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-      letter-spacing: -0.02em;
+    .brand:hover { color: var(--accent); }
+    .nav-link {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.95rem;
       font-weight: 600;
-      line-height: 1.2;
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover { color: var(--accent); }
+    h1, h2 {
+      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-optical-sizing: auto;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
     }
     h1 {
       margin: 0 0 1rem;
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(2.4rem, 6.5vw, 4.1rem);
     }
     h2 {
-      margin: 0 0 1.25rem;
-      font-size: 1.65rem;
+      margin: 0 0 1.5rem;
+      font-size: 1.45rem;
+    }
+    .hero {
+      padding: 5.5rem 0 2.25rem;
     }
     .lede {
-      margin: 0 0 1.75rem;
+      margin: 0 0 2rem;
+      font-size: 1.25rem;
+      line-height: 1.45;
       max-width: 38rem;
-      color: var(--muted);
-      font-size: 1.15rem;
     }
     .btn {
       display: inline-block;
-      background: var(--accent);
-      color: #fff;
+      background: var(--ink);
+      color: var(--paper);
       text-decoration: none;
-      padding: 0.8rem 1.2rem;
-      border-radius: 8px;
+      padding: 0.75rem 1.2rem;
+      border: 0;
+      border-radius: 0;
+      font-family: inherit;
       font-weight: 600;
       font-size: 1rem;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    .btn:hover { background: var(--accent-hover); color: #fff; }
-    .btn:focus-visible, a:focus-visible {
+    .btn:hover { background: var(--accent); color: var(--paper); }
+    .btn:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
-    section { padding: 2.75rem 0; }
-    section + section { border-top: 1px solid var(--line); }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    section { padding: 3.5rem 0; }
+    section[id] { scroll-margin-top: 4rem; }
+    .problem {
+      padding: 0 0 3.25rem;
+    }
+    .problem p {
+      margin: 0;
+      max-width: 28rem;
+      font-size: 1.2rem;
+      line-height: 1.45;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
     .include {
       list-style: none;
       margin: 0;
       padding: 0;
-      display: grid;
-      gap: 0.9rem;
+      border-top: 1px solid var(--rule);
     }
     .include li {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1rem 1.15rem;
-      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      gap: 1.25rem;
+      align-items: baseline;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--rule);
     }
-    .include strong { display: block; margin-bottom: 0.15rem; }
-    .include span { color: var(--muted); }
+    .include .label {
+      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-optical-sizing: auto;
+      font-weight: 600;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .include .detail {
+      margin: 0;
+      color: var(--ink);
+    }
     .note {
       margin: 0 0 1.25rem;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 1rem;
     }
-    .samples { display: grid; gap: 1.1rem; }
-    article {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.2rem 1.25rem 1.3rem;
-      box-shadow: var(--shadow);
+    .samples {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      align-items: stretch;
     }
-    .badge {
-      display: inline-block;
-      background: var(--badge);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+    .sample {
+      display: flex;
+      flex-direction: column;
+      background: var(--post);
+      border: 1px solid var(--rule);
+      min-width: 0;
+      transition: border-color 0.15s ease;
+    }
+    .sample:hover { border-color: var(--ink); }
+    .sample-label {
+      display: block;
+      padding: 0.55rem 1rem 0;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
-      border-radius: 999px;
-      margin-bottom: 0.65rem;
+      color: var(--muted);
     }
-    article h3 { margin: 0 0 0.7rem; font-size: 1.15rem; }
-    article p { margin: 0 0 0.7rem; }
-    article p:last-child { margin-bottom: 0; }
-    article ol {
-      margin: 0 0 0.7rem;
-      padding-left: 1.2rem;
+    .post-head {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.45rem 1rem 0.75rem;
     }
-    article li { margin: 0 0 0.35rem; }
+    .avatar {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: #d5d0c7;
+      flex: 0 0 auto;
+    }
+    .post-meta { display: grid; gap: 0.05rem; min-width: 0; }
+    .post-meta strong {
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .post-meta span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .post-body {
+      flex: 1;
+      padding: 0 1rem 1rem;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    .post-body h3 {
+      margin: 0 0 0.55rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .post-body p { margin: 0 0 0.6rem; }
+    .post-body p:last-child { margin-bottom: 0; }
+    .post-body ol {
+      margin: 0 0 0.6rem;
+      padding-left: 1.15rem;
+    }
+    .post-body li { margin: 0 0 0.3rem; }
     .placeholder { color: var(--muted); font-style: italic; }
-    .price-box {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.5rem 1.4rem;
-      box-shadow: var(--shadow);
+    .post-actions {
+      display: flex;
+      gap: 1.15rem;
+      padding: 0.65rem 1rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
     }
-    .price {
-      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-      font-size: clamp(2rem, 4vw, 2.6rem);
-      margin: 0 0 0.25rem;
-      letter-spacing: -0.03em;
+    .price-band {
+      background: var(--band);
+      color: var(--band-text);
+      padding: 4rem 0;
     }
-    .alts { margin: 0 0 1rem; color: var(--muted); }
-    .terms { margin: 0; }
+    .price-band h2 {
+      color: var(--band-text);
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      font-weight: 600;
+    }
+    .price-figure {
+      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-optical-sizing: auto;
+      font-weight: 600;
+      font-size: clamp(4.2rem, 12vw, 7.5rem);
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      margin: 0 0 0.75rem;
+    }
+    .price-line {
+      margin: 0;
+      font-size: 1.15rem;
+      max-width: 32rem;
+    }
+    .price-line + .price-line { margin-top: 0.25rem; }
     .steps {
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
       counter-reset: step;
     }
     .steps li {
       counter-increment: step;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1rem 1.15rem 1rem 4.1rem;
-      position: relative;
-      box-shadow: var(--shadow);
+      padding: 0;
+      border: 0;
     }
     .steps li::before {
-      content: counter(step);
-      position: absolute;
-      left: 1.05rem;
-      top: 1rem;
-      width: 1.85rem;
-      height: 1.85rem;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.9rem;
+      content: "0" counter(step);
+      display: block;
+      margin-bottom: 0.65rem;
+      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-optical-sizing: auto;
+      font-weight: 600;
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .steps strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    .steps span {
+      color: var(--muted);
+    }
+    .about p {
+      margin: 0;
+      max-width: 32rem;
+      font-size: 1.15rem;
+    }
+    .contact-band {
+      background: var(--tint);
+    }
+    .contact-form {
       display: grid;
-      place-items: center;
+      gap: 1.05rem;
+      margin-top: 1.35rem;
+      max-width: 28rem;
     }
-    .steps strong { display: block; margin-bottom: 0.15rem; }
-    .steps span { color: var(--muted); }
-    .contact p { margin: 0 0 1rem; }
-    .contact-form { display: grid; gap: 1rem; max-width: 34rem; }
-    .contact-form label { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.98rem; }
-    .contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea {
-      font: inherit; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);
+    .contact-form label {
+      display: grid;
+      gap: 0.35rem;
+      font-weight: 600;
+      font-size: 0.98rem;
     }
-    .contact-form button { justify-self: start; border: 0; cursor: pointer; }
-    .email-link { font-weight: 600; word-break: break-all; }
+    .contact-form input[type="text"],
+    .contact-form input[type="email"],
+    .contact-form textarea {
+      font: inherit;
+      font-weight: 400;
+      padding: 0.65rem 0.7rem;
+      border: 1px solid #c9c0b1;
+      border-radius: 0;
+      background: var(--field);
+      color: var(--ink);
+      width: 100%;
+    }
+    .contact-form button { justify-self: start; }
+    .form-status {
+      margin: 1rem 0 0;
+      min-height: 1.5em;
+      font-weight: 600;
+    }
+    .form-status.is-success { color: var(--ink); }
+    .form-status.is-error { color: var(--accent); }
+    .botcheck { display: none !important; }
     footer {
       padding: 2rem 0 2.5rem;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--rule);
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
     }
-    footer p { margin: 0 0 0.5rem; }
-    @media (max-width: 520px) {
-      .hero { padding: 2.5rem 0 2rem; }
-      section { padding: 2.1rem 0; }
-      .steps li { padding-left: 1.15rem; padding-top: 3.2rem; }
-      .steps li::before { top: 1rem; }
+    footer p { margin: 0 0 0.4rem; }
+    @media (max-width: 900px) {
+      .samples {
+        grid-template-columns: 1fr;
+        max-width: 26rem;
+      }
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .steps li {
+        padding: 1.1rem 0;
+        border-top: 1px solid var(--rule);
+      }
+      .steps li:last-child { border-bottom: 1px solid var(--rule); }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 1.0625rem; }
+      .wrap { width: calc(100% - 2rem); }
+      .hero { padding: 3rem 0 1.75rem; }
+      .lede, .problem p { font-size: 1.1rem; }
+      section { padding: 2.6rem 0; }
+      .problem { padding-bottom: 2.6rem; }
+      .include li {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+        padding: 1rem 0;
+      }
+      .include .label { font-size: 1.2rem; }
+      .price-band { padding: 3rem 0; }
+      .samples { max-width: none; }
     }
   </style>
 </head>
@@ -215,33 +402,40 @@
   <header>
     <div class="wrap">
       <a class="brand" href="#top" data-brand>AgentPost</a>
+      <a class="nav-link" href="#contact">Free sample</a>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="wrap">
-        <h1>LinkedIn posts for estate agents, written for you.</h1>
-        <p class="lede">Stay visible to buyers, sellers and introducers in the UK and Ireland, without spending your evenings writing posts.</p>
-        <a class="btn" id="hero-cta" href="#contact">Get a free sample post</a>
+        <h1>LinkedIn posts for<br>busy estate agents.</h1>
+        <p class="lede">We write them. You approve them. Then get back to the day job.</p>
+        <a class="btn" id="hero-cta" href="#contact">Get a free sample</a>
       </div>
     </section>
 
+    <div class="problem">
+      <div class="wrap">
+        <p>Vendors look you up on LinkedIn. Most agents never have the time to post.</p>
+      </div>
+    </div>
+
     <section id="included" aria-labelledby="included-heading">
       <div class="wrap">
-        <h2 id="included-heading">What’s included</h2>
+        <h2 id="included-heading">What you get</h2>
         <ul class="include">
           <li>
-            <strong>12 LinkedIn posts a month</strong>
-            <span>A mix of local market updates, buyer and seller tips, listing stories and behind-the-scenes posts, in English.</span>
+            <span class="label">12 posts a month</span>
+            <p class="detail">In your voice, for the patch you cover.</p>
           </li>
           <li>
-            <strong>Written in your voice</strong>
-            <span>Drafts are matched to how you speak, with clear placeholders wherever your own local facts are needed.</span>
+            <span class="label">Written for you</span>
+            <p class="detail">Drafts that sound like you, with gaps for your own facts.</p>
           </li>
           <li>
-            <strong>Approval before anything is published</strong>
-            <span>You review every post, ask for edits if you want them, and nothing goes out without your say-so.</span>
+            <span class="label">You approve</span>
+            <p class="detail">Nothing is published until you say so.</p>
           </li>
         </ul>
       </div>
@@ -250,52 +444,92 @@
     <section id="samples" aria-labelledby="samples-heading">
       <div class="wrap">
         <h2 id="samples-heading">Sample posts</h2>
-        <p class="note">These are samples only. Text in [square brackets] is a placeholder for the agent’s own local detail. No statistics, clients or names are invented, and nothing should be published until the agent has added real facts and approved it.</p>
+        <p class="note">Samples only. Add your own local facts before publishing.</p>
         <div class="samples">
-          <article>
-            <span class="badge">Sample</span>
-            <h3>Local market update</h3>
-            <p>Thinking about what’s happening in [AREA] right now?</p>
-            <p>Here’s what I’m seeing on the ground this month. Buyers are being more selective. Homes that are priced sensibly, photographed well and presented with a clear floorplan are getting viewings booked quickly. Homes that start too high tend to sit, and then need a reduction.</p>
-            <p>If you’re considering a move this year, the best first step is an honest conversation about price and timing, not a guess.</p>
-            <p>Want a no-pressure view on what your home could achieve in today’s market? Send me a message.</p>
-            <p class="placeholder">[Add one or two real local figures from your own sales data before publishing.]</p>
+          <article class="sample">
+            <span class="sample-label">Sample</span>
+            <div class="post-head">
+              <span class="avatar" aria-hidden="true"></span>
+              <div class="post-meta">
+                <strong>Your name</strong>
+                <span>Estate Agent</span>
+              </div>
+            </div>
+            <div class="post-body">
+              <h3>Local market update</h3>
+              <p>Thinking about what’s happening in [AREA] right now?</p>
+              <p>Here’s what I’m seeing on the ground this month. Buyers are being more selective. Homes that are priced sensibly, photographed well and presented with a clear floorplan are getting viewings booked quickly. Homes that start too high tend to sit, and then need a reduction.</p>
+              <p>If you’re considering a move this year, the best first step is an honest conversation about price and timing, not a guess.</p>
+              <p>Want a no-pressure view on what your home could achieve in today’s market? Send me a message.</p>
+              <p class="placeholder">[Add one or two real local figures from your own sales data before publishing.]</p>
+            </div>
+            <div class="post-actions" aria-hidden="true">
+              <span>Like</span>
+              <span>Comment</span>
+              <span>Repost</span>
+            </div>
           </article>
-          <article>
-            <span class="badge">Sample</span>
-            <h3>Buyer tip</h3>
-            <p>Three things I tell every first-time buyer in [TOWN]:</p>
-            <ol>
-              <li>Get your mortgage agreement in principle before you start viewing, so you know your real budget.</li>
-              <li>Visit the street on a weekday evening and again on a Saturday morning. It can feel like two different places.</li>
-              <li>Ask what’s included in the sale, not just the price: fixtures, appliances, garden items.</li>
-            </ol>
-            <p>Buying should feel exciting, not stressful. What would you add to the list?</p>
+          <article class="sample">
+            <span class="sample-label">Sample</span>
+            <div class="post-head">
+              <span class="avatar" aria-hidden="true"></span>
+              <div class="post-meta">
+                <strong>Your name</strong>
+                <span>Estate Agent</span>
+              </div>
+            </div>
+            <div class="post-body">
+              <h3>Buyer tip</h3>
+              <p>Three things I tell every first-time buyer in [TOWN]:</p>
+              <ol>
+                <li>Get your mortgage agreement in principle before you start viewing, so you know your real budget.</li>
+                <li>Visit the street on a weekday evening and again on a Saturday morning. It can feel like two different places.</li>
+                <li>Ask what’s included in the sale, not just the price: fixtures, appliances, garden items.</li>
+              </ol>
+              <p>Buying should feel exciting, not stressful. What would you add to the list?</p>
+            </div>
+            <div class="post-actions" aria-hidden="true">
+              <span>Like</span>
+              <span>Comment</span>
+              <span>Repost</span>
+            </div>
           </article>
-          <article>
-            <span class="badge">Sample</span>
-            <h3>Seller tip</h3>
-            <p>Selling your home? Before you list, do these four things.</p>
-            <ol>
-              <li>Get a valuation from an agent who knows your street, not just your postcode.</li>
-              <li>Declutter and clean. Buyers notice space and light.</li>
-              <li>Gather your paperwork early: certificates, guarantees and planning documents.</li>
-              <li>Agree a realistic price from day one. The first two weeks matter most.</li>
-            </ol>
-            <p>Planning a sale in [AREA]? I’m happy to talk it through, with no obligation.</p>
+          <article class="sample">
+            <span class="sample-label">Sample</span>
+            <div class="post-head">
+              <span class="avatar" aria-hidden="true"></span>
+              <div class="post-meta">
+                <strong>Your name</strong>
+                <span>Estate Agent</span>
+              </div>
+            </div>
+            <div class="post-body">
+              <h3>Seller tip</h3>
+              <p>Selling your home? Before you list, do these four things.</p>
+              <ol>
+                <li>Get a valuation from an agent who knows your street, not just your postcode.</li>
+                <li>Declutter and clean. Buyers notice space and light.</li>
+                <li>Gather your paperwork early: certificates, guarantees and planning documents.</li>
+                <li>Agree a realistic price from day one. The first two weeks matter most.</li>
+              </ol>
+              <p>Planning a sale in [AREA]? I’m happy to talk it through, with no obligation.</p>
+            </div>
+            <div class="post-actions" aria-hidden="true">
+              <span>Like</span>
+              <span>Comment</span>
+              <span>Repost</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="pricing" aria-labelledby="pricing-heading">
+    <section id="pricing" class="price-band" aria-labelledby="pricing-heading">
       <div class="wrap">
-        <h2 id="pricing-heading">Pricing</h2>
-        <div class="price-box">
-          <p class="price">£399 per month</p>
-          <p class="alts">Or 490 EUR / $499</p>
-          <p class="terms">Start with a free sample post. Then it is a monthly plan, with no long contract.</p>
-        </div>
+        <h2 id="pricing-heading">Price</h2>
+        <p class="price-figure">£399</p>
+        <p class="price-line">A month, or 490 EUR / $499.</p>
+        <p class="price-line">Start with a free sample. Cancel any time.</p>
       </div>
     </section>
 
@@ -304,36 +538,52 @@
         <h2 id="how-heading">How it works</h2>
         <ol class="steps">
           <li>
-            <strong>Get a free sample</strong>
-            <span>We write a sample post for your area, at no cost, so you can judge the style before paying.</span>
+            <strong>Free sample</strong>
+            <span>We write one for your area, at no cost.</span>
           </li>
           <li>
-            <strong>We write 12 drafts a month</strong>
-            <span>After a short introduction to your patch and your voice, you receive twelve posts each month.</span>
+            <strong>Twelve drafts</strong>
+            <span>After a short brief, you get 12 posts a month.</span>
           </li>
           <li>
-            <strong>You approve, then publish</strong>
-            <span>Edit anything you like. Nothing is published until you have approved it.</span>
+            <strong>You approve</strong>
+            <span>Edit anything. Then you publish.</span>
           </li>
         </ol>
       </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-heading">
+    <section id="about" class="about" aria-labelledby="about-heading">
       <div class="wrap">
-        <h2 id="contact-heading">Get a free sample post</h2>
-        <p>Tell us the town or patch you cover and we will write you a free sample post.</p>
+        <h2 id="about-heading">Who is behind this</h2>
+        <p>A small team, just getting started. The first sample is free, so you can judge the writing yourself.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-band" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <h2 id="contact-heading">Get a free sample</h2>
+        <p>Tell us the town or patch you cover.</p>
         <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" id="access-key" value="">
           <input type="hidden" name="subject" value="Free sample post request">
           <input type="hidden" name="from_name" value="Website contact form">
-          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-          <label>Your name<input type="text" name="name" required autocomplete="name"></label>
-          <label>Email<input type="email" name="email" required autocomplete="email"></label>
-          <label>Agency and area you cover<input type="text" name="agency" required></label>
-          <label>Anything else (optional)<textarea name="message" rows="4"></textarea></label>
-          <button class="btn" type="submit">Request a free sample</button>
+          <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label for="field-name">Your name
+            <input id="field-name" type="text" name="name" required autocomplete="name">
+          </label>
+          <label for="field-email">Email
+            <input id="field-email" type="email" name="email" required autocomplete="email">
+          </label>
+          <label for="field-agency">Agency and area you cover
+            <input id="field-agency" type="text" name="agency" required>
+          </label>
+          <label for="field-message">Anything else (optional)
+            <textarea id="field-message" name="message" rows="4"></textarea>
+          </label>
+          <button class="btn" type="submit" id="submit-btn">Request a free sample</button>
         </form>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
@@ -351,6 +601,51 @@
       el.textContent = BRAND_NAME;
     });
     document.getElementById("access-key").value = WEB3FORMS_KEY;
+
+    (function () {
+      var form = document.getElementById("contact-form");
+      var status = document.getElementById("form-status");
+      var button = document.getElementById("submit-btn");
+      if (!form || !status || !button) return;
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        status.textContent = "";
+        status.className = "form-status";
+        button.disabled = true;
+        var original = button.textContent;
+        button.textContent = "Sending…";
+
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: new FormData(form)
+        })
+          .then(function (response) {
+            return response.json().then(function (json) {
+              return { ok: response.ok, json: json };
+            });
+          })
+          .then(function (result) {
+            if (result.ok && result.json && result.json.success) {
+              status.textContent = "Thank you. We have received your request and will come back to you with a sample post.";
+              status.className = "form-status is-success";
+              form.reset();
+              document.getElementById("access-key").value = WEB3FORMS_KEY;
+            } else {
+              status.textContent = "Sorry, something went wrong. Please try again in a moment.";
+              status.className = "form-status is-error";
+            }
+          })
+          .catch(function () {
+            status.textContent = "Sorry, something went wrong. Please try again in a moment.";
+            status.className = "form-status is-error";
+          })
+          .finally(function () {
+            button.disabled = false;
+            button.textContent = original;
+          });
+      });
+    })();
   </script>
 </body>
 </html>
