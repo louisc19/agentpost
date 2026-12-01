@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Done-for-you LinkedIn posts for estate agents and property brokers in the UK and Ireland.">
+  <title>AgentPost</title>
+  <script>
+    // Change the brand name on the next line only.
+    const BRAND_NAME = "AgentPost";
+    // Contact form: paste the free Web3Forms access key below (it is meant to be public; it does not reveal the email address).
+    const WEB3FORMS_KEY = "70bebd8f-7b94-4386-9b33-38affe8dd56e";
+  </script>
+  <style>
+    :root {
+      --bg: #f4f1eb;
+      --paper: #fffcf7;
+      --ink: #1c1a17;
+      --muted: #5e594f;
+      --line: #ddd6ca;
+      --accent: #1b3d34;
+      --accent-hover: #142e27;
+      --badge: #eef3f1;
+      --shadow: 0 1px 2px rgba(28, 26, 23, 0.04), 0 8px 24px rgba(28, 26, 23, 0.05);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .wrap {
+      width: min(720px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+    header {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .hero { padding: 4rem 0 3.25rem; }
+    h1, h2, h3 {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+    h2 {
+      margin: 0 0 1.25rem;
+      font-size: 1.65rem;
+    }
+    .lede {
+      margin: 0 0 1.75rem;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    section { padding: 2.75rem 0; }
+    section + section { border-top: 1px solid var(--line); }
+    .include {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.9rem;
+    }
+    .include li {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+    }
+    .include strong { display: block; margin-bottom: 0.15rem; }
+    .include span { color: var(--muted); }
+    .note {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .samples { display: grid; gap: 1.1rem; }
+    article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.2rem 1.25rem 1.3rem;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--badge);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    article h3 { margin: 0 0 0.7rem; font-size: 1.15rem; }
+    article p { margin: 0 0 0.7rem; }
+    article p:last-child { margin-bottom: 0; }
+    article ol {
+      margin: 0 0 0.7rem;
+      padding-left: 1.2rem;
+    }
+    article li { margin: 0 0 0.35rem; }
+    .placeholder { color: var(--muted); font-style: italic; }
+    .price-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.5rem 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .price {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      margin: 0 0 0.25rem;
+      letter-spacing: -0.03em;
+    }
+    .alts { margin: 0 0 1rem; color: var(--muted); }
+    .terms { margin: 0; }
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1rem;
+      counter-reset: step;
+    }
+    .steps li {
+      counter-increment: step;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.15rem 1rem 4.1rem;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 1.05rem;
+      top: 1rem;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+    }
+    .steps strong { display: block; margin-bottom: 0.15rem; }
+    .steps span { color: var(--muted); }
+    .contact p { margin: 0 0 1rem; }
+    .contact-form { display: grid; gap: 1rem; max-width: 34rem; }
+    .contact-form label { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.98rem; }
+    .contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea {
+      font: inherit; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);
+    }
+    .contact-form button { justify-self: start; border: 0; cursor: pointer; }
+    .email-link { font-weight: 600; word-break: break-all; }
+    footer {
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer p { margin: 0 0 0.5rem; }
+    @media (max-width: 520px) {
+      .hero { padding: 2.5rem 0 2rem; }
+      section { padding: 2.1rem 0; }
+      .steps li { padding-left: 1.15rem; padding-top: 3.2rem; }
+      .steps li::before { top: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top" data-brand>AgentPost</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <h1>LinkedIn posts for estate agents, written for you.</h1>
+        <p class="lede">Stay visible to buyers, sellers and introducers in the UK and Ireland, without spending your evenings writing posts.</p>
+        <a class="btn" id="hero-cta" href="#contact">Get a free sample post</a>
+      </div>
+    </section>
+
+    <section id="included" aria-labelledby="included-heading">
+      <div class="wrap">
+        <h2 id="included-heading">What’s included</h2>
+        <ul class="include">
+          <li>
+            <strong>12 LinkedIn posts a month</strong>
+            <span>A mix of local market updates, buyer and seller tips, listing stories and behind-the-scenes posts, in English.</span>
+          </li>
+          <li>
+            <strong>Written in your voice</strong>
+            <span>Drafts are matched to how you speak, with clear placeholders wherever your own local facts are needed.</span>
+          </li>
+          <li>
+            <strong>Approval before anything is published</strong>
+            <span>You review every post, ask for edits if you want them, and nothing goes out without your say-so.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="samples" aria-labelledby="samples-heading">
+      <div class="wrap">
+        <h2 id="samples-heading">Sample posts</h2>
+        <p class="note">These are samples only. Text in [square brackets] is a placeholder for the agent’s own local detail. No statistics, clients or names are invented, and nothing should be published until the agent has added real facts and approved it.</p>
+        <div class="samples">
+          <article>
+            <span class="badge">Sample</span>
+            <h3>Local market update</h3>
+            <p>Thinking about what’s happening in [AREA] right now?</p>
+            <p>Here’s what I’m seeing on the ground this month. Buyers are being more selective. Homes that are priced sensibly, photographed well and presented with a clear floorplan are getting viewings booked quickly. Homes that start too high tend to sit, and then need a reduction.</p>
+            <p>If you’re considering a move this year, the best first step is an honest conversation about price and timing, not a guess.</p>
+            <p>Want a no-pressure view on what your home could achieve in today’s market? Send me a message.</p>
+            <p class="placeholder">[Add one or two real local figures from your own sales data before publishing.]</p>
+          </article>
+          <article>
+            <span class="badge">Sample</span>
+            <h3>Buyer tip</h3>
+            <p>Three things I tell every first-time buyer in [TOWN]:</p>
+            <ol>
+              <li>Get your mortgage agreement in principle before you start viewing, so you know your real budget.</li>
+              <li>Visit the street on a weekday evening and again on a Saturday morning. It can feel like two different places.</li>
+              <li>Ask what’s included in the sale, not just the price: fixtures, appliances, garden items.</li>
+            </ol>
+            <p>Buying should feel exciting, not stressful. What would you add to the list?</p>
+          </article>
+          <article>
+            <span class="badge">Sample</span>
+            <h3>Seller tip</h3>
+            <p>Selling your home? Before you list, do these four things.</p>
+            <ol>
+              <li>Get a valuation from an agent who knows your street, not just your postcode.</li>
+              <li>Declutter and clean. Buyers notice space and light.</li>
+              <li>Gather your paperwork early: certificates, guarantees and planning documents.</li>
+              <li>Agree a realistic price from day one. The first two weeks matter most.</li>
+            </ol>
+            <p>Planning a sale in [AREA]? I’m happy to talk it through, with no obligation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-heading">
+      <div class="wrap">
+        <h2 id="pricing-heading">Pricing</h2>
+        <div class="price-box">
+          <p class="price">£399 per month</p>
+          <p class="alts">Or 490 EUR / $499</p>
+          <p class="terms">Start with a free sample post. Then it is a monthly plan, with no long contract.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-heading">
+      <div class="wrap">
+        <h2 id="how-heading">How it works</h2>
+        <ol class="steps">
+          <li>
+            <strong>Get a free sample</strong>
+            <span>We write a sample post for your area, at no cost, so you can judge the style before paying.</span>
+          </li>
+          <li>
+            <strong>We write 12 drafts a month</strong>
+            <span>After a short introduction to your patch and your voice, you receive twelve posts each month.</span>
+          </li>
+          <li>
+            <strong>You approve, then publish</strong>
+            <span>Edit anything you like. Nothing is published until you have approved it.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <h2 id="contact-heading">Get a free sample post</h2>
+        <p>Tell us the town or patch you cover and we will write you a free sample post.</p>
+        <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" id="access-key" value="">
+          <input type="hidden" name="subject" value="Free sample post request">
+          <input type="hidden" name="from_name" value="Website contact form">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+          <label>Your name<input type="text" name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Agency and area you cover<input type="text" name="agency" required></label>
+          <label>Anything else (optional)<textarea name="message" rows="4"></textarea></label>
+          <button class="btn" type="submit">Request a free sample</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><span data-brand>AgentPost</span> writes LinkedIn posts for estate agents and property brokers in the UK and Ireland.</p>
+      <p>Sample posts are examples only. Nothing is published without your approval.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.title = BRAND_NAME;
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      el.textContent = BRAND_NAME;
+    });
+    document.getElementById("access-key").value = WEB3FORMS_KEY;
+  </script>
+</body>
+</html>
