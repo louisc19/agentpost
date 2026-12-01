@@ -17,6 +17,13 @@
   <style>
     :root {
       --paper: #f3efe6;
+      --cream: #f3efe6;
+      --sage: #c9d8c8;
+      --sky: #c9d5e3;
+      --peach: #ebcfc0;
+      --clay: #e5cbb8;
+      --brick: #6b3224;
+      --forest: #2a3f35;
       --ink: #1c1915;
       --muted: #5a554c;
       --rule: #d4ccbe;
@@ -26,7 +33,6 @@
       --post: #fff;
       --band: #6b3224;
       --band-text: #f3efe6;
-      --tint: #e8e0d2;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -54,7 +60,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--paper);
+      background: var(--cream);
       border-bottom: 1px solid var(--rule);
     }
     header .wrap {
@@ -137,6 +143,34 @@
     }
     section { padding: 3.5rem 0; }
     section[id] { scroll-margin-top: 4rem; }
+    .hero, .problem { background: var(--cream); }
+    #included {
+      background: var(--sage);
+      --rule: #b4c3b3;
+      --muted: #3f4a3e;
+    }
+    #included .label { color: var(--forest); }
+    #samples {
+      background: var(--sky);
+      --rule: #b4c0ce;
+      --muted: #3e4a56;
+    }
+    #how {
+      background: var(--peach);
+      --rule: #d4b8a8;
+      --muted: #5a453c;
+    }
+    #how .steps li::before { color: var(--brick); }
+    #about {
+      background: var(--forest);
+      color: var(--cream);
+      --muted: #c5d1c8;
+    }
+    #about h2 { color: var(--cream); }
+    .contact-band {
+      background: var(--clay);
+      --rule: #cbb09e;
+    }
     .problem {
       padding: 0 0 3.25rem;
     }
@@ -322,9 +356,7 @@
       max-width: 32rem;
       font-size: 1.15rem;
     }
-    .contact-band {
-      background: var(--tint);
-    }
+
     .contact-form {
       display: grid;
       gap: 1.05rem;
@@ -343,7 +375,7 @@
       font: inherit;
       font-weight: 400;
       padding: 0.65rem 0.7rem;
-      border: 1px solid #c9c0b1;
+      border: 1px solid var(--rule);
       border-radius: 0;
       background: var(--field);
       color: var(--ink);
@@ -360,8 +392,9 @@
     .botcheck { display: none !important; }
     footer {
       padding: 2rem 0 2.5rem;
-      border-top: 1px solid var(--rule);
-      color: var(--muted);
+      border-top: 0;
+      background: var(--ink);
+      color: #d8d1c4;
       font-size: 0.95rem;
     }
     footer p { margin: 0 0 0.4rem; }
